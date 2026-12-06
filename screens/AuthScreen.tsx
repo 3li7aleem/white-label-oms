@@ -2,10 +2,12 @@ import React from 'react';
 import LoginModal from '../components/auth/LoginModal';
 import Logo from '../components/layout/Logo';
 import { useTranslation } from '../contexts/LanguageContext';
-import { APP_VERSION, DEVELOPER_INFO } from '../lib/appVersion';
+import { APP_VERSION } from '../lib/appVersion';
+import { useSettings } from '../contexts/SettingsContext';
 
 const AuthScreen: React.FC = () => {
   const { language } = useTranslation();
+  const { invoiceSettings } = useSettings();
   const isAr = language === 'ar';
 
   return (
@@ -25,15 +27,15 @@ const AuthScreen: React.FC = () => {
           <Logo className="h-12 w-auto" showText={false} />
         </div>
         <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-          <span>{isAr ? 'متجرنا' : 'Your Company'}</span>
+          <span>{isAr ? (invoiceSettings.companyNameAr || 'شركتك') : (invoiceSettings.companyNameEn || 'Your Company')}</span>
           <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#14213D] text-amber-400 border border-amber-500/30 font-bold">
             OMS
           </span>
         </h1>
         <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1.5">
-          {isAr 
-            ? 'إدارة مبيعات متجرنا • أجهزة Built-in • إكسسوارات وأحواض المطابخ استانلس ستيل' 
-            : 'Your Company Sales Management • Built-in Appliances • Kitchen Accessories & Stainless Sinks'}
+          {isAr
+            ? 'نظام إدارة المبيعات والمخزون ونقاط البيع'
+            : 'Sales, inventory and point-of-sale management'}
         </p>
       </div>
 
@@ -52,20 +54,6 @@ const AuthScreen: React.FC = () => {
           <span>Business OMS v{APP_VERSION}</span>
           <span>•</span>
           <span>{isAr ? 'قاعدة بيانات محلية مؤمنة' : 'Secure Local Database'}</span>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-1.5 font-semibold text-slate-600 dark:text-slate-400">
-          <span>{isAr ? 'تطوير:' : 'Developed by:'}</span>
-          <span className="font-black text-slate-800 dark:text-amber-400">{DEVELOPER_INFO.name}</span>
-          <span>•</span>
-          <a
-            href={DEVELOPER_INFO.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            dir="ltr"
-            className="font-mono font-bold hover:text-amber-600 dark:hover:text-amber-400 transition"
-          >
-            {DEVELOPER_INFO.phone}
-          </a>
         </div>
       </div>
     </div>

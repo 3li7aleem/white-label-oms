@@ -3,7 +3,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { SIDEBAR_GROUPS } from './Sidebar';
-import { APP_VERSION, DEVELOPER_INFO } from '../../lib/appVersion';
+import { APP_VERSION } from '../../lib/appVersion';
 import { StorageImage } from '../StorageImage';
 import Logo from './Logo';
 import { 
@@ -216,23 +216,9 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isMobileMenuOpen, toggleM
               <span>{t('auth.logout') || 'Logout'}</span>
             </button>
           </div>
-          <div className="text-center pt-1 space-y-0.5">
+          <div className="text-center pt-1">
             <p className="text-[10px] text-slate-400 font-semibold tracking-wider">
               Business OMS • v{APP_VERSION}
-            </p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
-              {language === 'ar' ? 'تطوير:' : 'Developer:'}{' '}
-              <span className="text-slate-800 dark:text-amber-400 font-black">{DEVELOPER_INFO.name}</span>
-              {' • '}
-              <a
-                href={DEVELOPER_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-            className="inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-mono hover:text-primary dark:hover:text-amber-400 underline-offset-2 hover:underline"
-              >
-                {DEVELOPER_INFO.phone}
-              </a>
             </p>
           </div>
         </div>

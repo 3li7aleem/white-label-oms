@@ -15,7 +15,7 @@ import {
   HardDrive
 } from 'lucide-react';
 import { useTranslation } from '../../contexts/LanguageContext';
-import { APP_VERSION, DEVELOPER_INFO } from '../../lib/appVersion';
+import { APP_VERSION } from '../../lib/appVersion';
 
 interface SystemHealthModalProps {
   onClose: () => void;
@@ -235,22 +235,7 @@ export const SystemHealthModal: React.FC<SystemHealthModalProps> = ({ onClose })
               <Clock className="w-3.5 h-3.5" />
               <span>{syncIssue || `${isAr ? 'آخر فحص' : 'Last verified'} · ${lastCheckTime || (isAr ? 'الآن' : 'Now')}`}</span>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
-              {isAr ? 'المطور:' : 'Developer:'}{' '}
-              <span className="font-black text-slate-800 dark:text-amber-400">{DEVELOPER_INFO.name}</span>
-              {' • '}
-              <a
-                href={DEVELOPER_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-                className="font-mono hover:text-primary dark:hover:text-amber-400 underline-offset-2 hover:underline"
-              >
-                {DEVELOPER_INFO.phone}
-              </a>
-              {' • '}
-              <span className="font-mono text-slate-400">v{APP_VERSION}</span>
-            </div>
+            <div className="text-[11px] text-slate-400 font-mono">v{APP_VERSION}</div>
           </div>
 
           <button

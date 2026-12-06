@@ -14,7 +14,7 @@ import LocalDataPanel from '../components/settings/LocalDataPanel';
 import VoiceAudioSettingsTab from '../components/settings/VoiceAudioSettingsTab';
 import StoreManagementPanel from '../components/settings/StoreManagementPanel';
 import StoreVisitorStatsPanel from '../components/settings/StoreVisitorStatsPanel';
-import { APP_VERSION, DEVELOPER_INFO, isNewerVersion } from '../lib/appVersion';
+import { APP_VERSION, isNewerVersion } from '../lib/appVersion';
 import QRCode from 'qrcode';
 import NewAndroidAppCard from '../components/settings/NewAndroidAppCard';
 import PushNotificationsCard from '../components/settings/PushNotificationsCard';
@@ -1387,43 +1387,6 @@ const SettingsScreen: React.FC = () => {
             )}
           </div>
 
-          {/* Developer & Technical Support Card */}
-          <div className="bg-gradient-to-r from-slate-900 via-[#14213D] to-slate-900 rounded-3xl p-5 sm:p-6 border border-amber-500/30 shadow-lg text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-black uppercase tracking-wider">
-                <span>{isAr ? 'بيانات المطور والدعم الفني' : 'Developer & Technical Support'}</span>
-              </div>
-              <h4 className="text-lg font-black text-white flex flex-wrap items-center gap-2">
-                <span>{isAr ? 'المطور:' : 'Developer:'}</span>
-                <span className="text-amber-400 font-mono">{DEVELOPER_INFO.name}</span>
-              </h4>
-              <p className="text-xs text-slate-300">
-                {isAr
-                  ? `للدعم الفني والتطوير وتخصيص النظام — رقم التواصل: ${DEVELOPER_INFO.phone}`
-                  : `For technical support, updates, and customization — Contact: ${DEVELOPER_INFO.phone}`}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <a
-                href={DEVELOPER_INFO.telHref}
-                dir="ltr"
-                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono font-black text-xs flex items-center gap-2 transition"
-              >
-                <span>📞</span>
-                <span>{DEVELOPER_INFO.phone}</span>
-              </a>
-              <a
-                href={DEVELOPER_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-md transition"
-              >
-                <span>💬</span>
-                <span>{isAr ? 'واتساب المطور' : 'WhatsApp Dev'}</span>
-              </a>
-            </div>
-          </div>
         </div>
       )}
 

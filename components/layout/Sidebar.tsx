@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAppContext } from '../../contexts/AppContext';
 import { Screen } from '../../types';
-import { APP_VERSION, DEVELOPER_INFO } from '../../lib/appVersion';
+import { APP_VERSION } from '../../lib/appVersion';
 import Logo from './Logo';
 import { 
   Home, 
@@ -205,24 +205,8 @@ const Sidebar: React.FC = () => {
             {isSidebarOpen && <span>{isAr ? 'قفل الجلسة (PIN)' : 'Lock Session (PIN)'}</span>}
           </button>
           {isSidebarOpen && (
-            <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 text-center space-y-0.5">
-              <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                {isAr ? 'تطوير:' : 'Dev:'}{' '}
-                <span className="text-slate-800 dark:text-amber-400 font-black">{DEVELOPER_INFO.name}</span>
-              </p>
-              <a
-                href={DEVELOPER_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-                className="inline-flex items-center justify-center gap-1 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-amber-400 transition"
-                title={isAr ? 'التواصل مع المطور عبر واتساب' : 'Contact developer on WhatsApp'}
-              >
-                <PhoneCall className="w-2.5 h-2.5" />
-                <span>{DEVELOPER_INFO.phone}</span>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <span>v{APP_VERSION}</span>
-              </a>
+            <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 text-center">
+              <p className="text-[10px] font-mono font-bold text-slate-400">v{APP_VERSION}</p>
             </div>
           )}
         </div>
