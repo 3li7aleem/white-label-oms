@@ -3,7 +3,7 @@ declare const __APP_VERSION__: string | undefined;
 export const APP_VERSION: string =
   typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__
     ? __APP_VERSION__
-    : '1.3.27';
+    : '1.0.0';
 
 export const DEVELOPER_INFO = {
   name: '3li7aleem',

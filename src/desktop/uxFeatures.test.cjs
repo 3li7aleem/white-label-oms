@@ -228,7 +228,7 @@ test('letterheadLayout enforces exact PNG aspect ratios, safe body margins, over
     'letterhead_footer.png',
     'stamp_transparent.png',
     'signature_transparent.png',
-    'MH_letterhead_blank_A4.png'
+    'letterhead_blank_A4.png'
   ]) {
     assert.ok(fs.existsSync(path.join(root, 'assets/brand', name)), `Missing brand asset: ${name}`);
   }

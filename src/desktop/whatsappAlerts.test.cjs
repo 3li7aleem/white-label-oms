@@ -33,15 +33,15 @@ function loadWhatsAppModule() {
 
 test('cleanPhoneForWhatsApp normalizes 8-digit Bahrain numbers to +973 format', () => {
   const { mod } = loadWhatsAppModule();
-  assert.equal(mod.cleanPhoneForWhatsApp('[رقم الهاتف]'), '973[رقم الهاتف]');
-  assert.equal(mod.cleanPhoneForWhatsApp('+973 3596-5477'), '973[رقم الهاتف]');
-  assert.equal(mod.cleanPhoneForWhatsApp('00973[رقم الهاتف]'), '973[رقم الهاتف]');
+  assert.equal(mod.cleanPhoneForWhatsApp('12345678'), '97312345678');
+  assert.equal(mod.cleanPhoneForWhatsApp('+973 1234-5678'), '97312345678');
+  assert.equal(mod.cleanPhoneForWhatsApp('0097312345678'), '97312345678');
 });
 
 test('sendOrderReadyWhatsApp opens wa.me with customer name, order number and invoice link', async () => {
   const { mod, openedUrls } = loadWhatsAppModule();
   const res = await mod.sendOrderReadyWhatsApp({
-    phone: '[رقم الهاتف]',
+    phone: '12345678',
     customerName: 'محمد علي',
     orderNumber: 'ORD-1020',
     totalFormatted: '125.000 د.ب',
@@ -50,7 +50,7 @@ test('sendOrderReadyWhatsApp opens wa.me with customer name, order number and in
   assert.equal(res.success, true);
   assert.equal(res.method, 'wa.me');
   assert.equal(openedUrls.length, 1);
-  assert.match(decodeURIComponent(openedUrls[0]), /973[رقم الهاتف]/);
+  assert.match(decodeURIComponent(openedUrls[0]), /97312345678/);
   assert.match(decodeURIComponent(openedUrls[0]), /ORD-1020/);
   assert.match(decodeURIComponent(openedUrls[0]), /125\.000/);
   assert.match(decodeURIComponent(openedUrls[0]), /\?invoice=ORD-1020/);
