@@ -8,7 +8,7 @@ const RAW_SVG_LOGO = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/s
   <path d="M78 78 a22 22 0 0 1 44 0" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
 </svg>`;
 
-const DEFAULT_LOGO_URL = 'data:image/svg+xml;base64,' + btoa(RAW_SVG_LOGO);
+export const DEFAULT_LOGO_URL = 'data:image/svg+xml;base64,' + btoa(RAW_SVG_LOGO);
 const DEFAULT_FOOTER_TEXT = '';
 const DEFAULT_ACCENT_COLOR = '#4a5568'; // gray-700
 const DEFAULT_DELIVERY_NOTICE = "IMPORTANT NOTICE:\n1. PLEASE CHECK THE ITEMS BEFORE SIGNING.\n2. ITEMS SOLD ARE NOT REFUNDABLE.\n3. FOR WARRANTY CLAIMS, PLEASE PRESENT THIS DELIVERY NOTE.";

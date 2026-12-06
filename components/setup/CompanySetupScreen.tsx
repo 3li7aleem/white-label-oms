@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { logoFileToDataUrl } from '../../src/utils/imageUtils';
 import { Upload, CheckCircle2, Building2, Phone, Mail, MapPin, Hash, Palette, ArrowRight } from 'lucide-react';
 import { StoreConfigService } from '../../src/dataService';
 import { DEFAULT_STORE_CONFIG } from '../../contexts/StoreConfigContext';
@@ -32,24 +33,16 @@ const CompanySetupScreen: React.FC<CompanySetupScreenProps> = ({ onComplete }) =
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const handleLogoPick = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLogoPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const maxSide = 512;
-        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height);
-        setLogoDataUrl(canvas.toDataURL('image/png'));
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
+    try {
+      setError('');
+      setLogoDataUrl(await logoFileToDataUrl(file));
+    } catch (err: any) {
+      setError(err?.message || 'Could not load this logo.');
+    }
   };
 
   const handleFinish = async () => {

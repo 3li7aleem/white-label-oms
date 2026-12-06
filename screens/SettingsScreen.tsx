@@ -9,7 +9,7 @@ import InvoiceTemplate from '../components/settings/InvoiceTemplate';
 import DeliveryNoteTemplate from '../components/settings/DeliveryNoteTemplate';
 import { Product } from '../types';
 import BarcodePrintPreviewModal from '../components/settings/BarcodePrintPreviewModal';
-import { compressAndResizeImage } from '../src/utils/imageUtils';
+import { compressAndResizeImage, logoFileToDataUrl } from '../src/utils/imageUtils';
 import LocalDataPanel from '../components/settings/LocalDataPanel';
 import VoiceAudioSettingsTab from '../components/settings/VoiceAudioSettingsTab';
 import StoreManagementPanel from '../components/settings/StoreManagementPanel';
@@ -269,20 +269,16 @@ const SettingsScreen: React.FC = () => {
   };
 
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      try {
-        const compressed = await compressAndResizeImage(file, {
-          maxWidth: 400,
-          maxHeight: 400,
-          quality: 0.85,
-          maxBytes: 80 * 1024
-        });
-        updateLogoUrl(compressed);
-      } catch (err) {
-        console.error("Failed to compress logo:", err);
-      }
+    const input = e.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      updateLogoUrl(await logoFileToDataUrl(file));
+    } catch (err: any) {
+      console.error("Failed to load logo:", err);
+      window.alert(err?.message || 'Could not load this logo.');
     }
+    input.value = '';
   };
 
   const handleHeroImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

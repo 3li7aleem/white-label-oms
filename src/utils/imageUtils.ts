@@ -126,3 +126,39 @@ export async function compressAndResizeImage(
     });
   }
 }
+
+/**
+ * Reads a logo file into a compact PNG data URL (keeps transparency).
+ * Works for PNG, JPG, WebP, GIF and SVG (including SVGs without width/height).
+ * Rejects with a readable message if the browser cannot decode the file.
+ */
+export function logoFileToDataUrl(file: File, maxSide = 512): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (file.type && !file.type.startsWith('image/')) {
+      reject(new Error('Please choose an image file (PNG, JPG, SVG or WebP).'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the file.'));
+    reader.onload = () => {
+      const src = String(reader.result);
+      const img = new Image();
+      img.onerror = () => reject(new Error('This image format is not supported. Please use PNG, JPG, SVG or WebP.'));
+      img.onload = () => {
+        const w = img.naturalWidth || img.width || maxSide;
+        const h = img.naturalHeight || img.height || maxSide;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Canvas not available.')); return; }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try { resolve(canvas.toDataURL('image/png')); }
+        catch { reject(new Error('Could not process this image.')); }
+      };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  });
+}
