@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import LoginModal from '../components/auth/LoginModal';
+import FirstAdminForm, { checkSetupRequired } from '../components/auth/FirstAdminForm';
 import Logo from '../components/layout/Logo';
 import { useTranslation } from '../contexts/LanguageContext';
 import { APP_VERSION } from '../lib/appVersion';
@@ -9,6 +10,8 @@ const AuthScreen: React.FC = () => {
   const { language } = useTranslation();
   const { invoiceSettings } = useSettings();
   const isAr = language === 'ar';
+  const [needsAdmin, setNeedsAdmin] = useState<boolean | null>(null);
+  useEffect(() => { checkSetupRequired().then(setNeedsAdmin); }, []);
 
   return (
     <div 
@@ -41,11 +44,13 @@ const AuthScreen: React.FC = () => {
 
       {/* Main Login Card Container */}
       <div className="w-full max-w-md z-10">
-        <LoginModal 
-          onClose={() => {}} 
-          onLoginSuccess={() => {}} 
-          isStandalone={true}
-        />
+        {needsAdmin ? <FirstAdminForm /> : (
+          <LoginModal 
+            onClose={() => {}} 
+            onLoginSuccess={() => {}} 
+            isStandalone={true}
+          />
+        )}
       </div>
 
       {/* Footer System Info */}
