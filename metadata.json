@@ -1,0 +1,10 @@
+{
+  "name": "Business OMS",
+  "description": "An open-source, white-label Operations Management System: sales, POS, quotations, inventory, accounting, maintenance, delivery, marketing, a public storefront, and a Windows desktop app. Rebrand from a first-run setup screen, no coding needed.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

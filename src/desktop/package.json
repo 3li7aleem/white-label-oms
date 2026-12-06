@@ -1,0 +1,72 @@
+{
+  "name": "business-oms-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Business OMS - Offline Windows desktop application",
+  "author": "",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test database.test.cjs backups.test.cjs frontend-workflows.test.cjs installation.test.cjs auth-flow.test.cjs cloudSync.test.cjs",
+    "build": "node build.mjs",
+    "start": "electron .",
+    "dist": "node build.mjs && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "build": {
+    "electronVersion": "44.4.5",
+    "appId": "com.businessoms.desktop",
+    "productName": "Business OMS",
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "company-icon.ico",
+      "company-icon.png",
+      "main.cjs",
+      "preload.cjs",
+      "database.cjs",
+      "installation.cjs",
+      "backups.cjs",
+      "server.cjs",
+      "cloudSync.cjs",
+      "loginLogger.cjs",
+      "supabase-config.json",
+      "bin/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signExecutable": false,
+      "icon": "company-icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "company-icon.ico",
+      "uninstallerIcon": "company-icon.ico",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": false,
+      "artifactName": "Business-OMS-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "business-oms-Portable-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "3li7aleem",
+        "repo": "white-label-oms",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

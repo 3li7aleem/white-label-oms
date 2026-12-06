@@ -1,0 +1,6 @@
+renderer/
+release/
+release-final/
+dist-release/
+firebase-applet-config.json
+*.log
